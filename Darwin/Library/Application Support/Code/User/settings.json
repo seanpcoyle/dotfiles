@@ -1,0 +1,89 @@
+{
+    "editor.tabSize": 2,
+    "editor.fontSize": 11,
+    "workbench.colorTheme": "One Dark Pro Darker",
+    "workbench.startupEditor": "none",
+    "editor.autoClosingQuotes": "always",
+    "editor.autoClosingBrackets": "always",
+    "editor.autoClosingComments": "always",
+    "editor.autoClosingDelete": "always",
+    "editor.autoClosingOvertype": "always",
+    "workbench.list.openMode": "doubleClick",
+    "javascript.format.semicolons": "insert",
+    "typescript.format.semicolons": "insert",
+    "editor.fontFamily": "\"MesloLGS NF\", Menlo, Monaco, 'Courier New', monospace",
+    "workbench.tree.indent": 18,
+    "typescript.enablePromptUseWorkspaceTsdk": true,
+    "workbench.editor.revealIfOpen": true,
+    "[typescriptreact]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "files.autoSave": "afterDelay",
+    "editor.fontVariations": false,
+    "editor.fontLigatures": true,
+    "editor.lineHeight": 1.9,
+    "editor.scrollBeyondLastLine": false,
+    "editor.stickyScroll.enabled": false,
+    "RadonIDE.panelLocation": "secondary-side-panel",
+    "RadonIDE.showDeviceFrame": true,
+    "[typescript]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "jest.runMode": "on-demand",
+    "[jsonc]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "workbench.editor.empty.hint": "hidden",
+    "files.autoSaveDelay": 5000,
+    "chat.editing.alwaysSaveWithGeneratedChanges": true,
+    "workbench.editor.enablePreview": false,
+    "[json]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "search.exclude": {
+        "": true
+    },
+    "workbench.editor.editorActionsLocation": "titleBar",
+    "window.commandCenter": true,
+    "[dockercompose]": {
+        "editor.insertSpaces": true,
+        "editor.tabSize": 2,
+        "editor.autoIndent": "advanced",
+        "editor.quickSuggestions": {
+            "other": true,
+            "comments": false,
+            "strings": true
+        },
+        "editor.defaultFormatter": "redhat.vscode-yaml"
+    },
+    "[github-actions-workflow]": {
+        "editor.defaultFormatter": "redhat.vscode-yaml"
+    },
+    "[javascript]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "prettier.configPath": ".prettierrc.mjs",
+    "react-native-tools.showUserTips": false,
+    "cursor.composer.textSizeScale": 0.85,
+    "cursor.cpp.disabledLanguages": [
+        "markdown",
+        "plaintext"
+    ],
+    "diffEditor.ignoreTrimWhitespace": false,
+    "window.autoDetectColorScheme": false,
+    "yaml.disableSchemaDetection": [
+        "**/.github/workflows/*.yml",
+        "**/.github/workflows/*.yaml",
+        "**/.gitea/workflows/*.yml",
+        "**/.gitea/workflows/*.yaml",
+        "**/.forgejo/workflows/*.yml",
+        "**/.forgejo/workflows/*.yaml"
+    ],
+    "cursor.composer.queueMessageDefaultBehavior": "steer",
+    "claudeCode.preferredLocation": "sidebar",
+    "workbench.activityBar.orientation": "vertical",
+    "claudeCode.hideOnboarding": true,
+    "editor.minimap.enabled": false,
+    "claudeCode.newLook": true
+}
