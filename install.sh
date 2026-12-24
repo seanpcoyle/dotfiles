@@ -7,6 +7,10 @@ set -o pipefail
 update=false
 [[ "${1:-}" == "--update" ]] && update=true
 
+# Used by the GitHub Actions checks
+skip_packages="${DOTFILES_SKIP_PACKAGES:-false}"
+skip_app_store="${DOTFILES_SKIP_APP_STORE:-${skip_packages}}"
+
 # Install Homebrew first, since it also installs git on a new machine
 if [[ ! -x /opt/homebrew/bin/brew ]]; then
   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
@@ -30,7 +34,7 @@ create_links() {
   local dir="${1:?dir is missing}"
 
   if [[ -d "${dir}" ]]; then
-    cp -rsvf "${dir}/." "${HOME}"
+    cp -Rsvf "${dir}/." "${HOME}"
   fi
 }
 
@@ -67,7 +71,9 @@ create_links "${HOME}/.dotfiles/$(uname)"
 
 install_script "${HOME}/.dotfiles/bin/zprofile.sh" "${HOME}/.zprofile"
 
-brew bundle --file="${HOME}/.Brewfile"
+if [[ "${skip_packages}" != "true" ]]; then
+  brew bundle --file="${HOME}/.Brewfile"
+fi
 
 mkdir -p "${HOME}/.oh-my-zsh/themes/powerlevel10k"
 
@@ -82,13 +88,13 @@ if should_run bin/macos.sh; then
   sh -c "${HOME}/.dotfiles/bin/macos.sh"
 fi
 
-if should_run bin/app_store_apps.sh; then
+if [[ "${skip_app_store}" != "true" ]] && should_run bin/app_store_apps.sh; then
   sh -c "${HOME}/.dotfiles/bin/app_store_apps.sh" ||
     echo 'Some App Store apps failed. Sign in to the App Store, then rerun ~/.dotfiles/bin/app_store_apps.sh'
 fi
 
 # Last, so that every app is installed
-if should_run bin/dock.sh; then
+if [[ "${skip_packages}" != "true" ]] && should_run bin/dock.sh; then
   sh -c "${HOME}/.dotfiles/bin/dock.sh"
 fi
 

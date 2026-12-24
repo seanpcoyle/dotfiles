@@ -1,0 +1,28 @@
+name: Full install
+
+# Started by hand. Installs everything except the App Store apps, which need an Apple account.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  full-install:
+    name: Full install
+    runs-on: macos-latest
+    timeout-minutes: 120
+    env:
+      DOTFILES_SKIP_APP_STORE: true
+      # The runner already has some of these apps
+      HOMEBREW_CASK_OPTS: --adopt
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install
+        run: |
+          cp -R "${GITHUB_WORKSPACE}" ~/.dotfiles
+          ~/.dotfiles/install.sh
+
+      - name: Check that everything was installed
+        run: brew bundle check --verbose --no-upgrade --file="${HOME}/.Brewfile"

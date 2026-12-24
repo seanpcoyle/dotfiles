@@ -5,7 +5,7 @@
 
 # Close any open System Settings panes, to prevent them from overriding
 # settings we’re about to change
-osascript -e 'tell application "System Settings" to quit'
+killall 'System Settings' 2>/dev/null || true
 
 # Ask for the administrator password upfront
 sudo -v
