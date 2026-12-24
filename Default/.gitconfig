@@ -3,8 +3,6 @@
 # Please adapt and uncomment the following lines:
 	name = Sean Coyle
 	email = seanpcoyle@gmail.com
-[core]
-	excludesfile = /Users/scoyle/.gitignore_global
 [filter "lfs"]
 	clean = git-lfs clean -- %f
 	smudge = git-lfs smudge -- %f
