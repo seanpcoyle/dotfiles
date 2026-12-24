@@ -53,8 +53,8 @@ export PATH=$PATH:$ANDROID_HOME/platform-tools
 command -v mise >/dev/null && eval "$(mise activate zsh)"
 command -v direnv >/dev/null && eval "$(direnv hook zsh)"
 
-# yarn needs node, which mise provides
-command -v node >/dev/null && command -v yarn >/dev/null && export PATH="$(yarn global bin):$PATH"
+# Where `yarn global add` puts commands. Running `yarn global bin` here slows down every new shell.
+export PATH="${HOME}/.yarn/bin:${PATH}"
 
 [[ -s "${HOME}/.aliases" ]] && source "${HOME}/.aliases"
 [[ -s "${HOME}/.oh-my-zsh/config" ]] && source "${HOME}/.oh-my-zsh/config"
