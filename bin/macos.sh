@@ -3,9 +3,9 @@
 # Customized from https://mths.be/dotfiles
 # ~/.macos — https://mths.be/macos
 
-# Close any open System Preferences panes, to prevent them from overriding
+# Close any open System Settings panes, to prevent them from overriding
 # settings we’re about to change
-osascript -e 'tell application "System Preferences" to quit'
+osascript -e 'tell application "System Settings" to quit'
 
 # Ask for the administrator password upfront
 sudo -v
@@ -25,7 +25,11 @@ defaults write NSGlobalDomain NSTableViewDefaultSizeMode -int 1
 ###############################################################################
 
 # Set the dock icon size
-defaults write com.apple.dock tilesize -int 64
+defaults write com.apple.dock tilesize -int 70
+
+# Magnify icons on hover
+defaults write com.apple.dock magnification -bool true
+defaults write com.apple.dock largesize -int 77
 
 # Do not show recent apps in the dock
 defaults write com.apple.dock show-recents -bool false
@@ -33,12 +37,29 @@ defaults write com.apple.dock show-recents -bool false
 # Minimize open apps into their application's icon
 defaults write com.apple.dock minimize-to-application -bool true
 
-# Don’t show recent applications in Dock
-defaults write com.apple.dock show-recents -bool false
+###############################################################################
+# Finder                                                                      #
+###############################################################################
+
+# Use list view by default
+defaults write com.apple.finder FXPreferredViewStyle -string "Nlsv"
+
+# Open new windows in the home folder
+defaults write com.apple.finder NewWindowTarget -string "PfHm"
+defaults write com.apple.finder NewWindowTargetPath -string "file://${HOME}/"
+
+# Show the status bar
+defaults write com.apple.finder ShowStatusBar -bool true
+
+# Don't hide windows when clicking the wallpaper
+defaults write com.apple.WindowManager EnableStandardClickToShowDesktop -bool false
 
 ###############################################################################
 # Screen                                                                      #
 ###############################################################################
+
+# Start the screen saver after 5 minutes
+defaults -currentHost write com.apple.screensaver idleTime -int 300
 
 # Save screenshots to the clipboard
 defaults write com.apple.screencapture target clipboard
@@ -48,10 +69,7 @@ defaults write com.apple.screencapture target clipboard
 ###############################################################################
 
 # Show battery percentage in the status bar
-defaults write ~/Library/Preferences/ByHost/com.apple.controlcenter.plist BatteryShowPercentage -bool true
-
-# Show Bluetooth in the status bar
-defaults write ~/Library/Preferences/ByHost/com.apple.controlcenter.plist Bluetooth -int 18
+defaults -currentHost write com.apple.controlcenter BatteryShowPercentage -bool true
 
 # Show month, day of week, and seconds on status bar clock
 defaults write com.apple.menuextra.clock "ShowAMPM" -bool true
@@ -68,9 +86,22 @@ defaults write com.apple.menuextra.clock "ShowSeconds" -bool true
 defaults write NSGlobalDomain KeyRepeat -int 2
 defaults write NSGlobalDomain InitialKeyRepeat -int 15
 
+# Use F1, F2, etc. as standard function keys
+defaults write NSGlobalDomain com.apple.keyboard.fnState -bool true
+
+# Open Spotlight with Command-Space
+defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 64 \
+  '<dict><key>enabled</key><true/><key>value</key><dict><key>parameters</key><array><integer>32</integer><integer>49</integer><integer>1048576</integer></array><key>type</key><string>standard</string></dict></dict>'
+
 ###############################################################################
-# Mouse                                                                       #
+# Trackpad and mouse                                                          #
 ###############################################################################
+
+# Turn off natural scrolling (applies to both)
+defaults write NSGlobalDomain com.apple.swipescrolldirection -bool false
+
+# Set trackpad speed
+defaults write NSGlobalDomain com.apple.trackpad.scaling -float 0.875
 
 # Set mouse speed
 defaults write -g com.apple.mouse.scaling 2
@@ -95,8 +126,36 @@ sudo defaults write /Library/Preferences/com.apple.commerce.plist AutoUpdate -bo
 defaults write com.apple.SoftwareUpdate ScheduleFrequency -int 1
 
 ###############################################################################
+# Apps                                                                        #
+###############################################################################
+
+# CleanShot X: hide desktop icons in captures
+defaults write pl.maketheweb.cleanshotx captureWithoutDesktopIcons -bool true
+
+# CleanShot X: highlight clicks and hide the cursor in recordings
+defaults write pl.maketheweb.cleanshotx highlightClicks -bool true
+defaults write pl.maketheweb.cleanshotx showCursorOnRecordings -bool false
+
+# CleanShot X: GIF frame rate and maximum size
+defaults write pl.maketheweb.cleanshotx gifFPS -int 15
+defaults write pl.maketheweb.cleanshotx gifMaxSize -int 1200
+
+# Xcode: turn off the minimap and predictive code completion
+defaults write com.apple.dt.Xcode DVTTextShowMinimap -bool false
+defaults write com.apple.dt.Xcode DVTTextEnablePredictiveCompletion -bool false
+
+# Calendar: turn on time zone support
+defaults write com.apple.iCal "TimeZone support enabled" -bool true
+
+###############################################################################
 # Misc                                                                        #
 ###############################################################################
+
+# Turn off Apple's personalized ads
+defaults write com.apple.AdLib allowApplePersonalizedAdvertising -bool false
+
+# Turn off AirPlay Receiver ("Reciever" is Apple's spelling)
+defaults -currentHost write com.apple.controlcenter AirplayRecieverEnabled -bool false
 
 # Disable the “Are you sure you want to open this application?” dialog
 defaults write com.apple.LaunchServices LSQuarantine -bool false

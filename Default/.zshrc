@@ -16,16 +16,14 @@ dotpull() {
 
 [[ -e "${HOME}/.secrets" ]] && source "${HOME}/.secrets"
 
-REACT_EDITOR=idea
+export REACT_EDITOR=code
 
 export ANDROID_HOME=$HOME/Library/Android/sdk
 export PATH=$PATH:$ANDROID_HOME/emulator
-export PATH=$PATH:$ANDROID_HOME/tools
-export PATH=$PATH:$ANDROID_HOME/tools/bin
 export PATH=$PATH:$ANDROID_HOME/platform-tools
 
-export PATH=$PATH:"/Applications/IntelliJ IDEA.app/Contents/MacOS"
+command -v mise >/dev/null && eval "$(mise activate zsh)"
+command -v direnv >/dev/null && eval "$(direnv hook zsh)"
 
-export PATH="$(yarn global bin):$PATH"
-
-. /opt/homebrew/opt/asdf/libexec/asdf.sh
+# yarn needs node, which mise provides
+command -v node >/dev/null && export PATH="$(yarn global bin):$PATH"
