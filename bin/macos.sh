@@ -170,40 +170,11 @@ sudo defaults write /Library/Preferences/com.apple.commerce.plist AutoUpdate -bo
 defaults write com.apple.SoftwareUpdate ScheduleFrequency -int 1
 
 ###############################################################################
-# Default apps                                                                #
+# Misc                                                                        #
 ###############################################################################
-
-# macOS may ask to confirm the browser
-if command -v duti >/dev/null; then
-  duti -s com.google.Chrome http
-  duti -s com.readdle.SparkDesktop mailto
-fi
-
-###############################################################################
-# Apps                                                                        #
-###############################################################################
-
-# CleanShot X: hide desktop icons in captures
-defaults write pl.maketheweb.cleanshotx captureWithoutDesktopIcons -bool true
-
-# CleanShot X: highlight clicks and hide the cursor in recordings
-defaults write pl.maketheweb.cleanshotx highlightClicks -bool true
-defaults write pl.maketheweb.cleanshotx showCursorOnRecordings -bool false
-
-# CleanShot X: GIF frame rate and maximum size
-defaults write pl.maketheweb.cleanshotx gifFPS -int 15
-defaults write pl.maketheweb.cleanshotx gifMaxSize -int 1200
-
-# Xcode: turn off the minimap and predictive code completion
-defaults write com.apple.dt.Xcode DVTTextShowMinimap -bool false
-defaults write com.apple.dt.Xcode DVTTextEnablePredictiveCompletion -bool false
 
 # Calendar: turn on time zone support
 defaults write com.apple.iCal "TimeZone support enabled" -bool true
-
-###############################################################################
-# Misc                                                                        #
-###############################################################################
 
 # Turn off Apple's personalized ads
 defaults write com.apple.AdLib allowApplePersonalizedAdvertising -bool false
@@ -213,9 +184,5 @@ defaults -currentHost write com.apple.controlcenter AirplayRecieverEnabled -bool
 
 # Disable the “Are you sure you want to open this application?” dialog
 defaults write com.apple.LaunchServices LSQuarantine -bool false
-
-# Update Unsplash on all screens, daily (login_items.sh opens it at login)
-defaults write com.unsplash.Wallpapers UpdateAllScreensEnabled -bool true
-defaults write com.unsplash.Wallpapers UpdateFrequency -int 0
 
 echo "Done. Note that some of these changes require a logout/restart to take effect."

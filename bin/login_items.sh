@@ -3,6 +3,7 @@
 # Open these apps at login. macOS may ask to let the terminal control System Events.
 
 apps=(
+  "/Applications/Docker.app"
   "/Applications/Unsplash Wallpapers.app"
 )
 

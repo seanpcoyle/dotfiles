@@ -84,22 +84,23 @@ fi
 
 [[ ! -e "${HOME}/.secrets" ]] && touch "${HOME}/.secrets"
 
+# macOS settings don't depend on any app
 if should_run bin/macos.sh; then
   sh -c "${HOME}/.dotfiles/bin/macos.sh"
 fi
 
 if [[ "${skip_app_store}" != "true" ]] && should_run bin/app_store_apps.sh; then
   sh -c "${HOME}/.dotfiles/bin/app_store_apps.sh" ||
-    echo 'Some App Store apps failed. Sign in to the App Store, then rerun ~/.dotfiles/bin/app_store_apps.sh'
+    echo 'Some App Store apps failed. Sign in to the App Store, then rerun ~/.dotfiles/install.sh'
 fi
 
-# Last, so that every app is installed
-if [[ "${skip_packages}" != "true" ]] && should_run bin/dock.sh; then
-  sh -c "${HOME}/.dotfiles/bin/dock.sh"
-fi
-
-if [[ "${skip_packages}" != "true" ]] && should_run bin/login_items.sh; then
-  sh -c "${HOME}/.dotfiles/bin/login_items.sh"
+# These need every app to be installed first
+if [[ "${skip_packages}" != "true" ]]; then
+  for script in bin/app_settings.sh bin/dock.sh bin/login_items.sh; do
+    if should_run "${script}"; then
+      sh -c "${HOME}/.dotfiles/${script}" || echo "Something in ${script} failed. Continuing."
+    fi
+  done
 fi
 
 git -C "${HOME}/.dotfiles" rev-parse HEAD > "${installed_file}"
