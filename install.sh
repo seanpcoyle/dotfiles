@@ -98,6 +98,10 @@ if [[ "${skip_packages}" != "true" ]] && should_run bin/dock.sh; then
   sh -c "${HOME}/.dotfiles/bin/dock.sh"
 fi
 
+if [[ "${skip_packages}" != "true" ]] && should_run bin/login_items.sh; then
+  sh -c "${HOME}/.dotfiles/bin/login_items.sh"
+fi
+
 git -C "${HOME}/.dotfiles" rev-parse HEAD > "${installed_file}"
 
 echo 'Done!'

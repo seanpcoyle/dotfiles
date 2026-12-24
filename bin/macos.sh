@@ -214,8 +214,7 @@ defaults -currentHost write com.apple.controlcenter AirplayRecieverEnabled -bool
 # Disable the “Are you sure you want to open this application?” dialog
 defaults write com.apple.LaunchServices LSQuarantine -bool false
 
-# Start Unsplash on startup and update all screens, updating daily
-defaults write com.unsplash.Wallpapers LaunchOnStartup -bool true
+# Update Unsplash on all screens, daily (login_items.sh opens it at login)
 defaults write com.unsplash.Wallpapers UpdateAllScreensEnabled -bool true
 defaults write com.unsplash.Wallpapers UpdateFrequency -int 0
 
