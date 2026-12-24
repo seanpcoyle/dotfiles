@@ -3,6 +3,10 @@
 set -e
 set -o pipefail
 
+# With --update, only rerun the setup scripts that changed since the last install
+update=false
+[[ "${1:-}" == "--update" ]] && update=true
+
 # Install Homebrew first, since it also installs git on a new machine
 if [[ ! -x /opt/homebrew/bin/brew ]]; then
   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
@@ -19,12 +23,25 @@ if [[ ! -e ~/.dotfiles ]]; then
   exit
 fi
 
+# Records the commit that was last installed
+installed_file="${HOME}/.dotfiles/.git/last-installed"
+
 create_links() {
   local dir="${1:?dir is missing}"
 
   if [[ -d "${dir}" ]]; then
     cp -rsvf "${dir}/." "${HOME}"
   fi
+}
+
+# Whether a setup script should run
+should_run() {
+  local script="${1:?script is missing}"
+  local last
+
+  "${update}" || return 0
+  last="$(cat "${installed_file}" 2>/dev/null)" || return 0
+  ! git -C "${HOME}/.dotfiles" diff --quiet "${last}" HEAD -- "${script}" 2>/dev/null
 }
 
 install_script() {
@@ -50,9 +67,6 @@ create_links "${HOME}/.dotfiles/$(uname)"
 
 install_script "${HOME}/.dotfiles/bin/zprofile.sh" "${HOME}/.zprofile"
 
-install_script "${HOME}/.aliases" "${HOME}/.zshrc"
-install_script "${HOME}/.oh-my-zsh/config" "${HOME}/.zshrc"
-
 brew bundle --file="${HOME}/.Brewfile"
 
 mkdir -p "${HOME}/.oh-my-zsh/themes/powerlevel10k"
@@ -64,11 +78,20 @@ fi
 
 [[ ! -e "${HOME}/.secrets" ]] && touch "${HOME}/.secrets"
 
-sh -c "${HOME}/.dotfiles/bin/macos.sh"
-sh -c "${HOME}/.dotfiles/bin/app_store_apps.sh" ||
-  echo 'Some App Store apps failed. Sign in to the App Store, then rerun ~/.dotfiles/bin/app_store_apps.sh'
+if should_run bin/macos.sh; then
+  sh -c "${HOME}/.dotfiles/bin/macos.sh"
+fi
+
+if should_run bin/app_store_apps.sh; then
+  sh -c "${HOME}/.dotfiles/bin/app_store_apps.sh" ||
+    echo 'Some App Store apps failed. Sign in to the App Store, then rerun ~/.dotfiles/bin/app_store_apps.sh'
+fi
 
 # Last, so that every app is installed
-sh -c "${HOME}/.dotfiles/bin/dock.sh"
+if should_run bin/dock.sh; then
+  sh -c "${HOME}/.dotfiles/bin/dock.sh"
+fi
+
+git -C "${HOME}/.dotfiles" rev-parse HEAD > "${installed_file}"
 
 echo 'Done!'
