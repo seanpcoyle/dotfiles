@@ -41,6 +41,14 @@ jobs:
           ~/.dotfiles/install.sh
           ~/.dotfiles/install.sh --update
 
+      - name: Check that the log is saved
+        env:
+          DOTFILES_SKIP_PACKAGES: true
+        run: |
+          script -q /dev/null ~/.dotfiles/install.sh < /dev/null
+          grep 'Linking config files' ~/Library/Logs/dotfiles-install.log
+          grep 'All done' ~/Library/Logs/dotfiles-install.log
+
       - name: Check that every macOS setting applies
         run: bash -e ~/.dotfiles/bin/macos.sh
 
@@ -48,6 +56,7 @@ jobs:
         run: |
           bash -e ~/.dotfiles/bin/app_settings.sh
           bash -e ~/.dotfiles/bin/login_items.sh
+          python3 -m json.tool ~/"Library/Application Support/Google/Chrome/External Extensions/aeblfdkhhhdcdjpifhhbdiojplfjncoa.json"
 
       - name: Check the results
         run: |
