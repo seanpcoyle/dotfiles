@@ -27,6 +27,7 @@ cask 'claude'
 cask 'cleanshot'
 cask 'docker-desktop'
 cask 'figma'
+cask 'font-meslo-for-powerlevel10k' # MesloLGS NF, used by VS Code and the prompt
 cask 'ghostty'
 cask 'github'
 cask 'google-chrome'
