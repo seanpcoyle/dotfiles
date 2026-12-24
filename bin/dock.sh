@@ -2,6 +2,9 @@
 
 # Rebuild the Dock, skipping anything that isn't installed
 
+# shellcheck source=bin/lib.sh
+source "$(dirname "$0")/lib.sh"
+
 items=(
   "/Applications/Spark Desktop.app"
   "/Applications/Google Chrome.app"
@@ -20,14 +23,17 @@ items=(
   "${HOME}/Downloads"
 )
 
+log "Clearing the Dock"
 dockutil --remove all --no-restart
 
 for item in "${items[@]}"; do
   if [[ -e "${item}" ]]; then
+    log "Adding ${item}"
     dockutil --add "${item}" --no-restart
   else
-    echo "Not adding to the Dock (not installed): ${item}"
+    log "Skipping ${item} (not installed)"
   fi
 done
 
+log "Restarting the Dock"
 killall Dock

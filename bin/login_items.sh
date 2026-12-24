@@ -2,6 +2,9 @@
 
 # Open these apps at login. macOS may ask to let the terminal control System Events.
 
+# shellcheck source=bin/lib.sh
+source "$(dirname "$0")/lib.sh"
+
 apps=(
   "/Applications/Docker.app"
   "/Applications/Unsplash Wallpapers.app"
@@ -9,11 +12,12 @@ apps=(
 
 for app in "${apps[@]}"; do
   if [[ ! -e "${app}" ]]; then
-    echo "Not opening at login (not installed): ${app}"
+    log "Skipping ${app} (not installed)"
     continue
   fi
 
-  osascript - "${app}" <<'EOF' >/dev/null || echo "Couldn't set to open at login: ${app}"
+  log "Opening ${app} at login"
+  osascript - "${app}" <<'EOF' >/dev/null || log "FAILED: ${app}"
 on run argv
   set appPath to item 1 of argv
   tell application "System Events"

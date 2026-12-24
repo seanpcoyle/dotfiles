@@ -2,25 +2,28 @@
 
 # Settings for installed apps. Runs after everything is installed, and skips missing apps.
 
+# shellcheck source=bin/lib.sh
+source "$(dirname "$0")/lib.sh"
+
 installed() {
-  [[ -e "/Applications/$1.app" ]] || { echo "Skipping settings (not installed): $1"; return 1; }
+  [[ -e "/Applications/$1.app" ]] || { log "Skipping $1 (not installed)"; return 1; }
 }
 
 if installed "CleanShot X"; then
-  # Hide desktop icons in captures
+  log "CleanShot X: hide desktop icons in captures"
   defaults write pl.maketheweb.cleanshotx captureWithoutDesktopIcons -bool true
 
-  # Highlight clicks and hide the cursor in recordings
+  log "CleanShot X: highlight clicks and hide the cursor in recordings"
   defaults write pl.maketheweb.cleanshotx highlightClicks -bool true
   defaults write pl.maketheweb.cleanshotx showCursorOnRecordings -bool false
 
-  # GIF frame rate and maximum size
+  log "CleanShot X: set the GIF frame rate and maximum size"
   defaults write pl.maketheweb.cleanshotx gifFPS -int 15
   defaults write pl.maketheweb.cleanshotx gifMaxSize -int 1200
 fi
 
 if installed "Xcode"; then
-  # Turn off the minimap and predictive code completion
+  log "Xcode: turn off the minimap and predictive code completion"
   defaults write com.apple.dt.Xcode DVTTextShowMinimap -bool false
   defaults write com.apple.dt.Xcode DVTTextEnablePredictiveCompletion -bool false
 fi
@@ -30,6 +33,7 @@ if installed "Unsplash Wallpapers"; then
   container="${HOME}/Library/Containers/com.unsplash.Wallpapers/Data/Library/Preferences"
 
   if [[ ! -d "${container}" ]]; then
+    log "Unsplash: opening it for the first time (waits up to 30 seconds)"
     open -gj -a "Unsplash Wallpapers"
     for _ in {1..30}; do
       [[ -d "${container}" ]] && break
@@ -41,15 +45,31 @@ if installed "Unsplash Wallpapers"; then
   killall "Unsplash Wallpapers" 2>/dev/null || true
   sleep 1
 
-  # Update all screens, daily
+  log "Unsplash: update all screens, daily"
   defaults write com.unsplash.Wallpapers UpdateAllScreensEnabled -bool true
   defaults write com.unsplash.Wallpapers UpdateFrequency -int 0
 
   open -gj -a "Unsplash Wallpapers"
 fi
 
+if installed "Google Chrome"; then
+  # Chrome installs extensions listed here the next time it opens, and asks to enable them
+  log "Chrome: add the 1Password extension"
+  extensions="${HOME}/Library/Application Support/Google/Chrome/External Extensions"
+  mkdir -p "${extensions}"
+  echo '{ "external_update_url": "https://clients2.google.com/service/update2/crx" }' \
+    > "${extensions}/aeblfdkhhhdcdjpifhhbdiojplfjncoa.json"
+fi
+
 # Default apps. macOS may ask to confirm the browser.
 if command -v duti >/dev/null; then
-  if installed "Google Chrome"; then duti -s com.google.Chrome http; fi
-  if installed "Spark Desktop"; then duti -s com.readdle.SparkDesktop mailto; fi
+  if installed "Google Chrome"; then
+    log "Making Chrome the default browser"
+    duti -s com.google.Chrome http
+  fi
+
+  if installed "Spark Desktop"; then
+    log "Making Spark the default email app"
+    duti -s com.readdle.SparkDesktop mailto
+  fi
 fi
